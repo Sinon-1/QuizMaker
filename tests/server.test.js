@@ -1,6 +1,8 @@
 process.env.GEMINI_API_KEY = 'test-key';
 process.env.GEMINI_API_BASE = 'http://127.0.0.1:4100/v1beta/models';
 process.env.GENERATE_PER_MINUTE = '8';
+process.env.SUPABASE_URL = '';
+process.env.SUPABASE_SERVICE_ROLE_KEY = '';
 const http = require('http');
 let fail = 0;
 const ok = (name, cond, extra) => { if (!cond) { fail++; console.log('FAIL', name, extra !== undefined ? JSON.stringify(extra) : ''); } };
