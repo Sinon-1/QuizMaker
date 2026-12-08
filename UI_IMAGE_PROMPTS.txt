@@ -1,0 +1,245 @@
+QUIZ MAKER - UI IMAGE GENERATION PROMPTS
+================================================================
+HOW TO USE THIS FILE
+----------------------------------------------------------------
+1. Pick a screen prompt below (or use the combined poster prompt).
+2. Paste the whole prompt into an image AI that can render UI
+   mockups (DALL-E 3, Ideogram, Midjourney v6+, Flux, etc.).
+3. Aspect ratio tips:
+   - Phone mockup: 9:16 (portrait)
+   - Design presentation: 4:3 or 16:9
+4. Text in AI images can be garbled. Keep sentences short, use
+   the exact text provided in each prompt, and prefer models that
+   are good at typography (Ideogram, DALL-E 3, Flux).
+5. Style keywords to keep the look consistent:
+   claymorphism, soft 3D clay UI, pastel lavender, puffy rounded
+   cards, thick soft shadows, inner highlights, playful, friendly,
+   clean mobile app, Figma/Dribbble presentation quality.
+
+
+================================================================
+STYLE BLOCK (use as the visual foundation)
+================================================================
+A mobile app UI in a cute claymorphism style. Soft pastel
+lavender (#ece7fb) background with a gentle gradient and blurred
+floating blobs of pink (#ffb2de), sky blue (#a0d6ff) and mint
+(#baf6d6). Cream-white cards (#fffdfa) with very large rounded
+corners (about 30px radius), puffy 3D clay depth, soft layered
+outer shadows and warm white inner highlights. Primary buttons
+use a glossy purple gradient (#a58bff to #7c5cff) with a chunky
+darker purple bottom edge (#5b3fd1), giving a pressed-clay 3D
+look. Success state mint green (#d9f6e6 / #238a60). Error state
+soft pink-red (#ffe1e7 / #d44b66). Main text deep plum
+(#3b3550), secondary text muted lavender-grey (#8a80a6).
+Rounded friendly sans-serif font (Nunito style). Minimal icons,
+clean spacing, soft highlights, no harsh black shadows, no flat
+material design, no glassmorphism, no neon. High quality UI/UX
+mockup, crisp readable typography, centered phone composition,
+portrait orientation 9:16.
+
+
+----------------------------------------------------------------
+PROMPT 1 - NEW QUIZ SETUP SCREEN (main screen)
+----------------------------------------------------------------
+A portrait mobile app screenshot of a study quiz app called
+"Quiz Maker", claymorphism UI. Pastel lavender background with
+soft pink, blue and mint blurred gradient blobs. At the top left
+a rounded purple gradient clay logo tile with a small white
+sparkle star, next to it the bold dark plum title "Quiz Maker"
+and a small grey subtitle "Study smarter. Play together."
+Below that a pill-shaped segmented control with three tabs:
+"New quiz" (active, raised cream-white clay pill), "Saved", and
+"Join live". Under it a large cream-white clay card with huge
+rounded corners and puffy 3D shadows. The card header shows a
+circular purple number badge "1", the bold title "Add study
+material" and the grey subtitle "Upload files, paste notes, or
+both." Below is a lavender inset drop zone with a dashed rounded
+border, a round white 3D upload arrow button in the center, bold
+text "Drop files or tap to browse" and small grey text
+".pdf, .docx, .txt, .md, .csv". Under the drop zone a label
+"Or paste your notes" and a large soft inset lavender textarea
+with placeholder "Paste text here". At the bottom of the screen
+three small progress dots and a wide glossy purple 3D "Next"
+button with a darker purple bottom edge. Soft clay shadows, warm
+highlights, friendly rounded typography, elegant spacing, high
+resolution UI mockup, 9:16 portrait.
+
+
+----------------------------------------------------------------
+PROMPT 2 - QUIZ QUESTION SCREEN
+----------------------------------------------------------------
+A portrait mobile quiz app screen in claymorphism style. Pastel
+lavender gradient background with soft blurred pink and blue
+blobs. Top row of three small cream-white clay pill buttons:
+"Exit" on the left, "Host live" in the center, "Save quiz" on
+the right. A thin rounded progress bar below them. A large
+cream-white clay card with very rounded corners fills the screen.
+At the top of the card a small purple-grey uppercase label
+"QUESTION 1 OF 2 - MULTIPLE CHOICE". Below it a large bold dark
+plum question: "Which planet is known as the Red Planet?". Then
+four tall rounded answer option cards with soft 3D depth, each
+with a small inset square key badge on the left showing A, B, C,
+D, followed by the answer text: "Venus", "Mars", "Jupiter",
+"Mercury". The correct option "Mars" has a soft mint green
+background, green text and a green check mark; the others stay
+cream white. At the bottom of the card a small centered grey
+helper text. Glossy purple 3D buttons, soft pastel clay shadows,
+crisp typography, clean modern UI mockup, 9:16 portrait.
+
+
+----------------------------------------------------------------
+PROMPT 3 - SAVED QUIZZES / LIBRARY SCREEN
+----------------------------------------------------------------
+A portrait mobile app screen of a claymorphism study quiz app.
+Pastel lavender gradient background with soft pink and blue
+blobs. Header with a purple gradient clay logo tile with a white
+sparkle, bold "Quiz Maker" title and subtitle. Below it a
+segmented tab bar: "New quiz", "Saved" (active, white raised
+pill with a small purple count badge "2"), and "Join live".
+Two large cream-white clay cards, each with a big rounded title
+and grey stats line. First card: bold "Biology Basics",
+"12 questions - Best 85% - Taken 2x", and a row of three rounded
+clay buttons at the bottom: a wide glossy purple 3D "Take"
+button, a soft mint "Host" button, and a small round "x" delete
+button. Second card: "World History Review",
+"20 questions - Best 72% - Taken 1x", with the same button row.
+Soft puffy shadows, pastel highlights, friendly rounded sans
+serif font, high quality mobile UI design, 9:16 portrait.
+
+
+----------------------------------------------------------------
+PROMPT 4 - JOIN LIVE QUIZ SCREEN
+----------------------------------------------------------------
+A portrait mobile app screen for joining a live quiz, soft
+claymorphism style. Pastel lavender background with blurred
+pink, blue and mint gradient blobs. Top left a small white clay
+pill button "Back", top right the title "Join a quiz" and small
+grey subtitle "Play with friends". A large cream-white clay card
+with very rounded corners contains a small uppercase label
+"JOIN A LIVE QUIZ", grey helper text "Ask the host for the room
+code, or scan their QR code. You can play from your phone on the
+same Wi-Fi.", a wide inset lavender input showing the room code
+"A B C D E" in large spaced letters, a soft input with the name
+"Ana", and a wide glossy purple 3D "Join quiz" button with a
+darker purple bottom edge. Cute rounded friendly typography,
+soft 3D clay depth, warm highlights, clean minimal mobile UI,
+9:16 portrait.
+
+
+----------------------------------------------------------------
+PROMPT 5 - HOST LOBBY WITH ROOM CODE AND QR
+----------------------------------------------------------------
+A portrait mobile app screen showing a live quiz host lobby in
+claymorphism style. Pastel lavender gradient background with
+soft pink, blue and mint blobs. Top left a white clay pill
+button "Close", top right bold title "Space & Science" and grey
+subtitle "Hosting - VKLBM". A large cream-white clay card shows
+uppercase label "ROOM CODE", a huge bold purple room code
+"VKLBM", and a white clay "Copy link" button beside it. Below,
+small grey join link text, uppercase label "SCAN TO JOIN", and a
+large white rounded QR code card with a dark QR code. Under it
+another cream-white clay card: header row "Players (1)" with a
+rounded lavender dropdown "20s / question", one player row with
+a purple circular avatar "A", the name "Ana" and a small online
+dot, then a wide glossy purple 3D "Start quiz" button. Soft
+puffy clay shadows, playful pastel palette, clean mobile UI
+mockup, 9:16 portrait.
+
+
+----------------------------------------------------------------
+PROMPT 6 - PLAYER QUESTION SCREEN (LIVE GAME)
+----------------------------------------------------------------
+A portrait mobile phone screen of a live multiplayer quiz,
+claymorphism UI. Pastel lavender background with pink and blue
+glowing blobs. Top left white clay pill "Leave", top right bold
+quiz title "Space & Science" and small grey text "Ana - 0 pts".
+A large cream-white clay card with huge rounded corners shows
+uppercase small label "QUESTION 1 OF 3", a small purple timer
+"19s" on the right, and a rounded timer bar filled with an
+orange-to-pink gradient. Below a large bold dark plum question:
+"Which planet is known as the Red Planet?" Then four tall puffy
+answer cards with inset square letter badges A, B, C, D and the
+texts "Venus", "Mars", "Jupiter", "Mercury". At the bottom of the
+card small centered grey text "Tap your answer before the timer
+runs out." Soft clay depth, glossy purple accents, friendly
+rounded typography, high resolution mobile UI design, 9:16
+portrait.
+
+
+----------------------------------------------------------------
+PROMPT 7 - REVEAL + LIVE LEADERBOARD
+----------------------------------------------------------------
+A portrait mobile quiz screen showing the answer reveal and live
+leaderboard, claymorphism style. Pastel lavender gradient
+background with soft colorful blobs. A large cream-white clay
+card with the label "QUESTION 1 OF 3", the bold question "Which
+planet is known as the Red Planet?", four rounded answer rows
+with A, B, C, D key badges; the correct row "Mars" is mint green
+with a green check mark. Below it a soft lavender explanation
+box: "Mars looks red because of iron oxide dust." Then three
+small clay stat cards: "1 Correct" in green, "0 Wrong" in red,
+"0 No answer". A wide glossy purple 3D "Next question" button.
+Under the card a second cream-white clay card titled
+"LEADERBOARD" with a row: purple circular avatar "A", name "Ana",
+right-aligned "#1 192 pts", highlighted with a purple outline.
+Soft puffy shadows, pastel highlights, polished mobile UI mockup,
+9:16 portrait.
+
+
+----------------------------------------------------------------
+PROMPT 8 - FINAL RESULTS PODIUM
+----------------------------------------------------------------
+A portrait mobile quiz results screen in claymorphism style.
+Pastel lavender gradient background with soft pink, blue and
+mint blurred blobs. Top left white clay pill "Leave", top right
+quiz title "Final Flow" and small grey "Ana - 598 pts". A large
+cream-white clay card with the bold centered heading "Final
+results" and a 3D podium: tall gold first-place block with medal,
+shorter silver second-place block, shortest bronze third-place
+block, each showing a player name and points. Small centered
+grey text "You finished #1 with 598 points." Below, a second
+cream-white clay card titled "LEADERBOARD" with a highlighted
+player row, purple circular avatar "A", name "Ana", "#1 598 pts".
+Glossy clay depth, warm pastel highlights, friendly rounded
+typography, celebratory but clean, high quality mobile UI mockup,
+9:16 portrait.
+
+
+----------------------------------------------------------------
+PROMPT 9 - DESIGN PRESENTATION POSTER (all screens)
+----------------------------------------------------------------
+A beautiful UI/UX design presentation of a pastel claymorphism
+study quiz mobile app called "Quiz Maker". Show three or four
+floating iPhone mockups on a soft lavender gradient background
+with blurred pink, blue and mint blobs and subtle floating clay
+shapes. Screen 1: quiz setup with a big white clay card, drop
+zone, and purple "Next" button. Screen 2: multiple choice
+question with A/B/C/D key badges and a mint-green correct answer.
+Screen 3: live host lobby with a huge purple room code "VKLBM",
+QR code, and player avatars. Screen 4: final leaderboard with a
+gold-silver-bronze podium. Cream white cards, huge rounded
+corners, puffy 3D clay shadows, glossy purple gradient buttons,
+Nunito-style rounded typography, playful friendly mood, clean
+layout, Dribbble/Behance presentation quality, high resolution,
+16:9 landscape.
+
+
+================================================================
+NEGATIVE PROMPT (for models that support it)
+================================================================
+flat material design, neumorphism, glassmorphism, sharp corners,
+neon colors, harsh black shadows, photorealistic skin, 3D
+characters, cluttered layout, tiny unreadable text, distorted
+letters, low resolution, watermark, logo artifacts, dark theme,
+browser chrome, desktop window frame, realistic hands, people.
+
+
+================================================================
+SHORT ONE-LINE STYLE TOKEN (use for quick generations)
+================================================================
+Claymorphism mobile quiz app UI, pastel lavender gradient
+background with pink/blue/mint blobs, cream-white puffy cards
+with 30px rounded corners, glossy purple gradient 3D buttons
+with dark purple bottom edges, friendly Nunito typography, soft
+layered shadows and inner highlights, clean playful high-end UI
+mockup, 9:16 portrait.

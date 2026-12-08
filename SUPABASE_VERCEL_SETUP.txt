@@ -1,0 +1,295 @@
+QUIZ MAKER - SUPABASE + VERCEL SETUP
+=====================================
+
+This guide turns Quiz Maker into an online app with:
+
+- saved quizzes stored in Supabase (cloud library, shared across devices
+  when you use the same sync key)
+- live quiz rooms stored in Supabase, so they work on Vercel's serverless
+  functions (the browser polls the server instead of using SSE)
+- AI question generation through your Gemini API key
+- no database required for local development: if Supabase is not configured,
+  the app keeps using in-memory rooms and browser-only saved quizzes
+
+Files added or changed for this setup:
+
+  supabase/schema.sql          SQL to create the two tables
+  lib/database.js              small Supabase REST client used by server.js
+  api/index.js                 Vercel serverless entry point
+  vercel.json                  Vercel build/routes/timeout configuration
+  .vercelignore                files Vercel should not upload
+  .env.example                 all environment variables
+  server.js                    database-backed rooms + cloud library endpoints
+  public/js/storage.js         cloud sync for saved quizzes
+  public/js/live.js            polling instead of EventSource
+  public/js/app.js             "Cloud sync" button in the Saved tab
+  public/index.html            the Cloud sync button
+  tests/database.test.js       tests Supabase mode with a mock database
+
+
+1. CREATE THE SUPABASE PROJECT
+-------------------------------
+
+1. Go to https://supabase.com and sign in.
+2. Click "New project".
+3. Choose an organization, a name (for example "quiz-maker"), a strong
+   database password, and the region closest to you.
+4. Wait until the project finishes provisioning.
+5. Open "SQL Editor" in the left sidebar.
+6. Click "New query", paste the whole contents of:
+
+     supabase/schema.sql
+
+7. Click "Run". You should see "Success. No rows returned".
+
+This creates:
+
+  quiz_rooms    one row per live room, with the room state in JSONB
+  quiz_library  one row per saved quiz, grouped by an owner hash
+
+Row Level Security is enabled with no public policies. Only the Express
+server can access these tables with the service role key. Never put the
+service role key in browser code or in a public Git repository.
+
+
+2. COPY THE API CREDENTIALS
+---------------------------
+
+1. In Supabase, open "Project Settings" (gear icon) -> "API".
+2. Copy:
+   - Project URL          (looks like https://abcdefgh.supabase.co)
+   - service_role key     (under "Project API keys"; click Reveal)
+3. Keep the service_role key secret. It bypasses Row Level Security.
+
+If you ever leak the key, click "Reset" / rotate it in Supabase and update
+your environment variables everywhere.
+
+
+3. RUN LOCALLY WITH SUPABASE
+----------------------------
+
+1. Open a terminal in the QuizMaker folder.
+2. If you do not have .env yet, copy .env.example to .env.
+3. Edit .env and fill in:
+
+     GEMINI_API_KEY=your_gemini_api_key
+     GEMINI_MODEL=gemini-3.5-flash-lite
+
+     SUPABASE_URL=https://your-project-ref.supabase.co
+     SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+
+     # Optional. If set, users must enter this same value in the app.
+     LIBRARY_KEY=
+
+     TRUST_PROXY=true
+     GENERATE_PER_MINUTE=30
+     PORT=3000
+
+4. Install dependencies and start:
+
+     npm install
+     npm start
+
+5. Open http://localhost:3000.
+
+What you should see:
+
+- The Saved tab shows a "Cloud: on" button next to Export backup / Import.
+- If you set LIBRARY_KEY, the button says "Cloud: enter key" until you enter
+  the key. The key is stored in that browser's localStorage.
+- Use the same LIBRARY_KEY (or the same custom sync key) on another device
+  to see the same saved quiz library.
+- If LIBRARY_KEY is empty and you enter no sync key, the library is shared
+  by everyone who can open the app. Use a sync key or set LIBRARY_KEY for
+  a private library.
+
+Test live rooms locally: create or open a quiz, tap "Host live", join from
+a second browser/phone, then start the quiz. With Supabase configured, the
+rooms are persisted in the database and the browser polls
+/api/rooms/CODE/state every 1.2 seconds.
+
+
+4. DEPLOY TO VERCEL
+-------------------
+
+Prerequisites:
+
+- The project is in a GitHub/GitLab/Bitbucket repository.
+- You have a Vercel account (https://vercel.com).
+
+Steps:
+
+1. Push this folder to your Git repository. Make sure .env is NOT committed
+   (.gitignore already excludes it).
+2. In Vercel, click "Add New..." -> "Project".
+3. Import the repository.
+4. Framework Preset: choose "Other".
+5. Root Directory: leave as the repository root (the folder containing
+   package.json).
+6. Build & Output Settings: leave the defaults. vercel.json handles the
+   serverless function and static files.
+7. Open "Environment Variables" and add all of these:
+
+     GEMINI_API_KEY              = your Gemini key
+     GEMINI_MODEL                = gemini-3.5-flash-lite
+     SUPABASE_URL                = https://your-project-ref.supabase.co
+     SUPABASE_SERVICE_ROLE_KEY   = your service_role key
+     LIBRARY_KEY                 = optional private library key
+     TRUST_PROXY                 = true
+     GENERATE_PER_MINUTE         = 30
+
+   Optional (only if you renamed the tables):
+     SUPABASE_ROOMS_TABLE        = quiz_rooms
+     SUPABASE_LIBRARY_TABLE      = quiz_library
+
+8. Click "Deploy".
+9. Open the deployment URL. Check /api/status in a browser. It should show:
+
+     "database": true
+     "configured": true
+     "libraryKeyRequired": false   (or true if you set LIBRARY_KEY)
+
+10. In the Saved tab, click "Cloud sync" and enter the same sync key you
+    want to use on your phone/other computers.
+
+How the Vercel setup works:
+
+- api/index.js exports the Express app from server.js.
+- vercel.json sends /api/* to the serverless function and everything else
+  to the files in public/.
+- maxDuration is 60 seconds. Gemini generation for very large batches can
+  still hit this limit on some plans.
+- The serverless function is stateless. Live room state lives in Supabase,
+  and browsers poll /api/rooms/CODE/state, so any function instance can
+  serve any request.
+
+
+5. IMPORTANT VERCEL LIMITS
+--------------------------
+
+Request body size
+  Vercel limits serverless request bodies (about 4.5 MB on the Hobby plan).
+  The app can accept larger uploads locally. On Vercel, use text notes or
+  smaller photos. Very large scanned PDFs may fail before reaching the app.
+
+Function duration
+  The configured limit is 60 seconds. A single AI request normally finishes
+  well before that, but many questions in one batch or a slow Gemini response
+  can time out. If that happens:
+  - generate fewer questions per run, or
+  - use shorter study material, or
+  - upgrade the Vercel plan for a longer maxDuration.
+
+Rate limiting
+  The built-in rate limiter is in memory, so each serverless instance has its
+  own counters. It is a basic abuse guard, not a precise global limit.
+  Keep GENERATE_PER_MINUTE low on a public deployment. Every visitor uses
+  your Gemini quota.
+
+Supabase free tier
+  Free Supabase projects pause after a period of inactivity. The first
+  request after a pause may be slow or fail while the project wakes up.
+  The same applies to the Gemini free tier.
+
+Room cleanup
+  Rooms are ignored by the app after 4 hours, but they remain in the table
+  unless you delete them. You can schedule cleanup in Supabase with Cron
+  (see the commented example at the bottom of supabase/schema.sql), or run:
+
+    delete from public.quiz_rooms
+    where created_at < now() - interval '4 hours';
+
+  from the SQL Editor whenever you want.
+
+
+6. HOW THE CLOUD LIBRARY WORKS
+-----------------------------
+
+- Every saved quiz keeps a local copy in localStorage (so the app still works
+  offline and keeps your data if Supabase is down).
+- On page load, if the server reports database:true, the browser downloads
+  the cloud list for its sync key and merges it with the local list.
+- After a save, rename, delete or import, the full local list is pushed to
+  Supabase with a short debounce.
+- The owner is a SHA-256 hash of the sync key. The key itself is never stored
+  in the database.
+- If LIBRARY_KEY is set on the server, the key must match before the server
+  will read or write the library. The browser sends it in the x-library-key
+  header.
+- If LIBRARY_KEY is empty, you can still enter any custom sync key in the app
+  to keep separate libraries. With no key at all, the library is public to
+  everyone using the deployment.
+
+Limitations:
+
+- There are no user accounts. This is a simple shared/private-key sync,
+  not multi-user authentication.
+- Other devices pick up changes on page load or after you tap "Cloud sync"
+  and save the key again.
+- The last write wins if two devices edit the same quiz at the same time.
+- A sync key is a password-like secret. Share it only with people you trust.
+
+
+7. TROUBLESHOOTING
+------------------
+
+"Cloud storage is not configured"
+  SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY is missing in the environment.
+  Add them, restart locally (npm start) or redeploy on Vercel.
+
+Cloud button does not appear
+  /api/status must return database:true. Check the Supabase variables and
+  the server logs.
+
+"The cloud sync key is not correct"
+  The key in the app does not match LIBRARY_KEY on the server. Enter the
+  correct key, or clear LIBRARY_KEY and redeploy if you do not want one.
+
+Supabase 401 / 403 / "permission denied"
+  Use the service_role key, not the anon/public key. The service role key
+  belongs only in the server environment variables.
+
+Supabase 404 / "relation does not exist"
+  Run supabase/schema.sql in the SQL Editor. Check that the table names match
+  SUPABASE_ROOMS_TABLE and SUPABASE_LIBRARY_TABLE.
+
+"Room not found" or live lobby keeps loading
+  Check the browser Network tab for /api/rooms/CODE/state. A 404 means the
+  room code is wrong or the room was deleted. A 503 usually means Supabase is
+  unreachable or the service key is wrong.
+
+Live quiz does not advance on its own
+  On Vercel, timers are evaluated when someone polls the room. Keep the host
+  tab open; the host's browser polls and advances the state. This is expected.
+
+AI generation fails on Vercel
+  Check GEMINI_API_KEY in Vercel, then check the function logs. If the body is
+  too large, shorten the notes or use a smaller image. If it times out, make
+  smaller batches.
+
+Build fails on Vercel
+  Make sure package.json is in the repository root, node is >=18, and the
+  api/ and lib/ folders were committed. Run npm test locally first.
+
+
+8. ROTATING SECRETS
+-------------------
+
+Gemini key:
+  1. Create a new key in Google AI Studio.
+  2. Update GEMINI_API_KEY in .env and in Vercel.
+  3. Delete the old key.
+
+Supabase service role key:
+  1. Rotate it in Supabase Project Settings -> API.
+  2. Update SUPABASE_SERVICE_ROLE_KEY in .env and in Vercel.
+  3. Redeploy.
+
+Library key:
+  1. Change LIBRARY_KEY in the environment.
+  2. Enter the new key in the app on each device.
+  3. Old libraries remain under the old key hash in Supabase; delete them
+     manually if you do not need them.
+
+That's it. For normal local use without Supabase, nothing changes: just run
+npm start with GEMINI_API_KEY in .env.

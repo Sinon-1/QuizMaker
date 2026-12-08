@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#23262d"><title>Quiz Maker</title>
+  <script>
+    /* Apply the saved (or system) theme before first paint to avoid a flash. */
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('quizmaker:theme'); } catch (e) {}
+      if (!theme) theme = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/js/common.js"></script>
+  <script defer src="/js/grade.js"></script>
+  <script defer src="/js/parser.js"></script>
+  <script defer src="/js/storage.js"></script>
+  <script defer src="/js/export.js"></script>
+  <script defer src="/js/files.js"></script>
+  <script defer src="/js/quiz.js"></script>
+  <script defer src="/js/review.js"></script>
+  <script defer src="/js/live.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+<body><main>
+<header>
+  <div class="topbar">
+    <div class="logo" aria-hidden="true">✦</div>
+    <div class="ht"><h1>Quiz Maker</h1><span class="tagline">Study smarter. Play together.</span></div>
+    <button id="theme" class="iconbtn" type="button" aria-label="Switch theme">☀</button>
+  </div>
+  <div class="seg"><button id="tabNew" class="on" type="button">New quiz</button><button id="tabSaved" type="button">Saved <span id="cnt" class="cnt hide">0</span></button><button id="tabJoin" type="button">Join live</button></div>
+</header>
+
+<section id="setup"><div class="pages">
+  <div class="pg plain" id="pgSaved">
+    <div class="libtools"><button id="libCloud" class="s sm hide" type="button">Cloud sync</button><button id="libExport" class="s sm" type="button">Export backup</button><button id="libImport" class="s sm" type="button">Import</button><input id="libFile" type="file" accept=".json,application/json" class="hide"></div>
+    <div class="empty hide" id="empty">No saved quizzes yet.<br>Make a quiz and tap <b>Save quiz</b> to keep it here.</div>
+    <div class="chips tall" id="liblist"></div>
+  </div>
+
+  <div class="card pg on" id="pg1">
+    <div id="resumeBox" class="resume hide"></div>
+    <div class="step"><span class="num">1</span><div><h2>Add your questions</h2><span class="hint">Let the AI write them from your notes, or paste your own.</span></div></div>
+    <div class="seg sm srcseg" role="group" aria-label="Where do the questions come from?"><button id="srcAi" class="on" type="button" aria-pressed="true">From my notes (AI)</button><button id="srcOwn" type="button" aria-pressed="false">My own Q&amp;A</button></div>
+
+    <div id="aiSource">
+      <div id="drop" role="button" tabindex="0" aria-label="Add files: drop them here or press Enter to browse"><div class="dz-ic">↑</div><div class="dz-title">Drop files or tap to browse</div><div class="dz-sub">.pdf (even scanned), .docx, .txt, .md, .csv, or a photo of your notes</div></div>
+      <input id="file" type="file" multiple accept=".pdf,.docx,.txt,.md,.csv,.text,.png,.jpg,.jpeg,.webp" class="hide"><div class="chips" id="chips"></div>
+      <div class="field" style="margin-top:14px"><label class="t" for="paste">Or paste your notes</label><textarea id="paste" placeholder="Paste text here"></textarea></div>
+    </div>
+
+    <div id="ownSource" class="hide">
+      <div class="field"><label class="t" for="own">Paste your questions and answers</label>
+        <textarea id="own" class="tall" placeholder="1. What is the powerhouse of the cell?&#10;a) Nucleus&#10;b) Mitochondria&#10;c) Ribosome&#10;d) Golgi&#10;Answer: b&#10;Explanation: Mitochondria make ATP.&#10;&#10;2. True or false: The sun is a planet.&#10;Answer: False&#10;&#10;3. Capital of France?&#10;Answer: Paris | City of Light"></textarea>
+        <span class="hint">Multiple choice needs lettered choices. Use <b>True</b>/<b>False</b> as the answer for true or false questions, or any text for identification (add other accepted answers after <b>|</b>). No AI or API key needed.</span></div>
+    </div>
+
+    <div class="msg hide" id="fmsg" role="alert"></div>
+    <div class="need hint" id="need" aria-live="polite"></div>
+    <button class="p quick" id="quick" type="button">⚡ Generate now with my saved settings</button>
+    <span class="hint quickhint" id="quickHint">Skips the next steps and uses the settings you used last time.</span>
+  </div>
+
+  <div class="card pg" id="pg2">
+    <div class="step"><span class="num">2</span><div><h2>Quiz settings</h2><span class="hint">Choose the size and what it covers.</span></div></div>
+    <div class="grid"><div><label class="t" for="n">Questions</label><input type="number" id="n" min="1" value="10"></div><div><label class="t" for="d">Difficulty</label><select id="d"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div></div>
+    <div class="field"><label class="t" id="typesLabel">Question types</label><div class="choices" role="group" aria-labelledby="typesLabel"><label class="choice"><input type="checkbox" id="tm" checked> Multiple choice</label><label class="choice"><input type="checkbox" id="tt" checked> True or false</label><label class="choice"><input type="checkbox" id="ti"> Identification</label></div></div>
+    <div class="field"><label class="t" for="terms">Only these terms <span class="pill">Optional</span></label><textarea id="terms" placeholder="photosynthesis, mitosis, osmosis"></textarea><span class="hint">Separate with commas. Leave empty to cover everything.</span></div>
+  </div>
+
+  <div class="card pg" id="pg3">
+    <div class="step"><span class="num">3</span><div><h2>Study options</h2><span class="hint">Make practice feel the way you like.</span></div></div>
+    <div class="field"><label class="t" for="mode">Mode</label>
+      <select id="mode"><option value="practice">Practice: feedback after every question</option><option value="exam">Exam: results only at the end</option><option value="flashcards">Flashcards: flip and rate yourself</option></select></div>
+    <label class="toggle" for="skipReview"><span class="txt"><b>Skip the review screen</b><span class="hint">Start right away instead of checking the questions first.</span></span><input type="checkbox" class="sw" id="skipReview"></label>
+    <label class="toggle" for="snd"><span class="txt"><b>Sound effects</b><span class="hint">Ding when correct, soft tone when wrong.</span></span><input type="checkbox" class="sw" id="snd" checked></label>
+    <label class="toggle" for="shufQ"><span class="txt"><b>Shuffle questions</b><span class="hint">New order every time.</span></span><input type="checkbox" class="sw" id="shufQ" checked></label>
+    <label class="toggle" for="shufA"><span class="txt"><b>Shuffle answer choices</b><span class="hint">Mix up multiple choice options.</span></span><input type="checkbox" class="sw" id="shufA" checked></label>
+    <label class="toggle" for="auto"><span class="txt"><b>Auto-next after a correct answer</b><span class="hint">Wrong answers wait for you, so you can read the explanation.</span></span><input type="checkbox" class="sw" id="auto" checked></label>
+    <div class="toggle"><span class="txt"><b>Wait time</b><span class="hint">1 to 10 seconds.</span></span><div class="secs"><input type="number" id="sec" min="1" max="10" value="3" aria-label="Auto-next wait in seconds"><span>sec</span></div></div>
+  </div>
+</div>
+<div class="msg hide" id="gmsg" role="alert"></div>
+<nav class="actions" id="actions"><button class="s" id="back" type="button">Back</button><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div><button class="p" id="next" type="button">Next</button><button class="p hide" id="go" type="button">Generate quiz</button></nav></section>
+
+<section id="review" class="hide"></section>
+<section id="quiz" class="hide" aria-live="off"></section>
+<section id="live" class="hide"></section>
+</main>
+<div id="printsheet" aria-hidden="true"></div>
+</body></html>
