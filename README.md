@@ -106,4 +106,4 @@ QuizMaker/
 ## Notes
 - Saved quizzes also live in this browser's localStorage, and sync to Supabase when cloud sync is configured. Use **Export backup** for an extra copy.
 - Live rooms are stored in Supabase when configured; without Supabase they are kept in server memory and restarting the server closes them.
-- Free-tier limits and model names are controlled by Google and may change..
+- Free-tier limits and model names are controlled by Google and may change.
