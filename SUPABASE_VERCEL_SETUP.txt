@@ -157,8 +157,9 @@ How the Vercel setup works:
 - api/index.js exports the Express app from server.js.
 - vercel.json sends /api/* to the serverless function and everything else
   to the files in public/.
-- maxDuration is 60 seconds. Gemini generation for very large batches can
-  still hit this limit on some plans.
+- maxDuration is left at the Vercel default (300 seconds / 5 minutes on the
+  Hobby plan). Gemini generation for very large batches can still take a long
+  time.
 - The serverless function is stateless. Live room state lives in Supabase,
   and browsers poll /api/rooms/CODE/state, so any function instance can
   serve any request.
@@ -173,12 +174,13 @@ Request body size
   smaller photos. Very large scanned PDFs may fail before reaching the app.
 
 Function duration
-  The configured limit is 60 seconds. A single AI request normally finishes
-  well before that, but many questions in one batch or a slow Gemini response
-  can time out. If that happens:
+  Vercel Hobby currently allows up to 300 seconds (5 minutes) per function by
+  default. A single AI request normally finishes well before that, but many
+  questions in one batch or a very slow Gemini response can still time out.
+  If that happens:
   - generate fewer questions per run, or
   - use shorter study material, or
-  - upgrade the Vercel plan for a longer maxDuration.
+  - split the material into smaller runs.
 
 Rate limiting
   The built-in rate limiter is in memory, so each serverless instance has its
